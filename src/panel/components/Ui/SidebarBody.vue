@@ -1,36 +1,30 @@
 <script setup lang="ts">
-import type { MinimapField } from "../../types";
+import type { MinimapField } from '../../types'
 
 defineProps<{
-  fields: MinimapField[];
-  isOpen: boolean;
-  collapseLabel: string;
-  expandLabel: string;
-  requiredLabel: string;
-}>();
+  fields: MinimapField[]
+  isOpen: boolean
+  collapseLabel: string
+  expandLabel: string
+  requiredLabel: string
+}>()
 
 const emit = defineEmits<{
-  toggle: [];
-  close: [];
-  jumpField: [name: string];
-  jumpBlock: [id: string];
-}>();
+  toggle: []
+  close: []
+  jumpField: [name: string]
+  jumpBlock: [id: string]
+}>()
 </script>
 
 <template>
-  <nav
-    class="k-panel-minimap"
-    :data-open="String(isOpen)"
-    @click.self="emit('close')"
-  >
+  <nav class="k-panel-minimap" :data-open="String(isOpen)" @click.self="emit('close')">
     <div class="k-panel-minimap-body">
       <menu>
         <div v-for="(field, index) in fields" :key="field.name ?? index">
           <div
             class="k-panel-minimap-menu-item"
-            :class="[
-              isOpen ? 'km-py-[var(--spacing-2)]' : 'km-py-[var(--spacing-3)]',
-            ]"
+            :class="[isOpen ? 'km-py-[var(--spacing-2)]' : 'km-py-[var(--spacing-3)]']"
             :data-active="String(Boolean(field.isActive))"
             @click="field.name && emit('jumpField', field.name)"
           >
@@ -93,11 +87,11 @@ const emit = defineEmits<{
   box-shadow: var(--menu-shadow);
 }
 
-.k-panel-minimap[data-open="false"] {
+.k-panel-minimap[data-open='false'] {
   width: 0;
 }
 
-.k-panel-minimap[data-open="false"] .k-panel-minimap-body {
+.k-panel-minimap[data-open='false'] .k-panel-minimap-body {
   display: none;
 }
 
@@ -105,8 +99,8 @@ const emit = defineEmits<{
    makes it `pointer-events: none`. Ours is a child of the nav at `z-index: -1`,
    so it covers the view, stays behind the panel itself, and still receives the
    `@click.self` that closes the overlay. */
-.k-panel-minimap[data-open="true"]::before {
-  content: "";
+.k-panel-minimap[data-open='true']::before {
+  content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -173,7 +167,7 @@ const emit = defineEmits<{
   background-color: var(--menu-color-back);
 }
 
-.k-panel-minimap-menu-item[data-active="true"] {
+.k-panel-minimap-menu-item[data-active='true'] {
   border-inline-start-color: var(--color-focus);
 }
 
@@ -208,17 +202,17 @@ const emit = defineEmits<{
     border-left: 1px solid var(--menu-color-border);
   }
 
-  .k-panel-minimap[data-open="false"] {
+  .k-panel-minimap[data-open='false'] {
     width: var(--minimap-width);
   }
 
-  .k-panel-minimap[data-open="false"] .k-panel-minimap-body,
+  .k-panel-minimap[data-open='false'] .k-panel-minimap-body,
   .k-panel-minimap-body {
     display: block;
     padding-top: calc(var(--minimap-top-offset) + var(--spacing-1));
   }
 
-  .k-panel-minimap[data-open="true"]::before {
+  .k-panel-minimap[data-open='true']::before {
     content: none;
   }
 

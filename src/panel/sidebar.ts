@@ -1,8 +1,8 @@
-import type { App, ComponentPublicInstance } from "vue";
-import { usePanel } from "kirbyuse";
-import { h, render } from "vue";
-import Sidebar from "./components/Sidebar.vue";
-import { SUPPORTED_VIEW_COMPONENTS } from "./constants";
+import type { App, ComponentPublicInstance } from 'vue'
+import { usePanel } from 'kirbyuse'
+import { h, render } from 'vue'
+import Sidebar from './components/Sidebar.vue'
+import { SUPPORTED_VIEW_COMPONENTS } from './constants'
 
 /**
  * Mounts the sidebar into the Panel's `k-panel-inside` element by hand, since
@@ -13,24 +13,24 @@ import { SUPPORTED_VIEW_COMPONENTS } from "./constants";
 export function sidebarPlugin(app: App) {
   app.mixin({
     mounted(this: ComponentPublicInstance) {
-      if (!isPanelInside(this)) return;
+      if (!isPanelInside(this)) return
 
-      const panel = usePanel();
-      if (!SUPPORTED_VIEW_COMPONENTS.has(panel.view.component ?? "")) return;
+      const panel = usePanel()
+      if (!SUPPORTED_VIEW_COMPONENTS.has(panel.view.component ?? '')) return
 
-      const vnode = h(Sidebar);
+      const vnode = h(Sidebar)
       // Lets the sidebar resolve the components Kirby registers globally.
-      vnode.appContext = this.$.appContext;
-      render(vnode, this.$el);
+      vnode.appContext = this.$.appContext
+      render(vnode, this.$el)
     },
     unmounted(this: ComponentPublicInstance) {
-      if (isPanelInside(this)) render(null, this.$el);
+      if (isPanelInside(this)) render(null, this.$el)
     },
-  });
+  })
 }
 
 // The view and `k-panel` share the element of `k-panel-inside`, so only the
 // component itself tells the three apart.
 function isPanelInside(instance: ComponentPublicInstance) {
-  return instance.$.type === instance.$.appContext.components["k-panel-inside"];
+  return instance.$.type === instance.$.appContext.components['k-panel-inside']
 }
