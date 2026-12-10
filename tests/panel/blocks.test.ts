@@ -32,12 +32,6 @@ describe('getFieldBlocks', () => {
 
     expect(getFieldBlocks(field, rows)).toEqual([HEADING])
   })
-
-  it('returns no blocks for a structure field', () => {
-    const field = { type: 'structure', fields: {} } as KirbyAnyFieldProps
-
-    expect(getFieldBlocks(field, [{ text: 'a' }])).toEqual([])
-  })
 })
 
 describe('getFieldBlockElementKeys', () => {

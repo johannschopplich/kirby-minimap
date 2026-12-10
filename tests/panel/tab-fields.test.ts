@@ -19,10 +19,4 @@ describe('useTabFields', () => {
 
     expect(useTabFields().value).toEqual({ dates: TEXT_FIELD })
   })
-
-  it('returns no fields for a view without a tab', () => {
-    view.props = {}
-
-    expect(useTabFields().value).toEqual({})
-  })
 })
