@@ -23,7 +23,7 @@
     "bumpp": "^12.3.0",
     "eslint": "^10.17.0",
     "jiti": "^2.7.0",
-    "kirby-types": "^2.1.0",
+    "kirby-types": "^2.1.1",
     "kirbyup": "^4.0.0",
     "kirbyuse": "^2.0.0",
     "oxfmt": "^0.83.0",
